@@ -9,3 +9,6 @@ minimumReleaseAge: 4320
 overrides:
   '@earendil-works/pi-coding-agent>undici': 8.12.3
   '@earendil-works/pi-coding-agent>minimatch': 11.0.3
+  # GHSA-ghv9-86vm-4v8m: cross-spawn <7.1.0 can inject commands through batch files on Windows.
+  # No parent package releases a fixed range yet. ^7.1.0 keeps the CommonJS API; 8.x is ESM-only.
+  cross-spawn: ^7.1.0
