@@ -76,6 +76,10 @@ From the first plan's "Later, maybe". Slack would be a channel per project and a
 
 ## Done
 
+### cross-spawn-override: Override cross-spawn for GHSA-ghv9-86vm-4v8m
+Kind: chore · Done: 2026-12-01
+`pnpm-workspace.yaml` pins `cross-spawn` to ^7.1.0 until the packages that pull it in release a fixed range.
+
 ### project-status: A checkout's uncommitted files and their diffs over /app
 Kind: request · From: pi-desktop/git-status · Done: 2026-11-27
 `src/project-status.ts`, with `projects.status { project }` and `projects.diff { project, path }` on `/app`, read-only and needing no setting. Status lists the files from `git status --porcelain=v2 -z` (state, staged, counts against `HEAD` from `git diff --numstat`, an untracked file's lines counted directly) and the commits ahead and behind the upstream as last fetched, capped at 500 files and 20 commits each way. Diff is one file against `HEAD`, staged and unstaged together, an untracked file as all added, or `binary` or `tooLarge`. `project` is found as `projects.archive` finds it, by directory, name or `parent/name`. Checked on egwene's tanchico, which lists its untracked `HANDOFF.md`. api.md says so.
